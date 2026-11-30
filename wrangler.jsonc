@@ -1,0 +1,17 @@
+// 領収書メーカー: 静的ファイルを配信するだけの Worker（プログラムは持たない）。
+// deploy は `npx wrangler deploy`（package.json に deploy スクリプトは置かない）。
+// account_id は書かない（wrangler login のアカウントを使う）
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "receipt-maker",
+  "compatibility_date": "2026-11-01",
+  // 入口はカスタムドメイン 1 つに絞る（書かないと deploy のたびに workers.dev / Preview URL が既定で有効になる）
+  "workers_dev": false,
+  "preview_urls": false,
+  // deploy 時に DNS レコードと証明書が自動で作られる
+  "routes": [{ "pattern": "receipt.tomu-ai.dev", "custom_domain": true }],
+  // public/ の中だけを公開する（tools/・node_modules/ などは配信しない）
+  "assets": {
+    "directory": "./public/"
+  }
+}

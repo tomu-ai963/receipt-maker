@@ -1,0 +1,13 @@
+{
+  "name": "receipt-maker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "icons": "node tools/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "wrangler": "^4.156.1"
+  }
+}

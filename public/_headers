@@ -1,0 +1,12 @@
+# Cloudflare Workers の静的アセット配信が読むヘッダー設定（このファイル自体は配信されない）
+# スクリプトは自前の app.js / sw.js だけ。style は index.html の <style> があるので 'unsafe-inline' を許す。
+# 外から読むのは Google Fonts（CSS と字形ファイル）だけ。通信はしない。
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Service Worker は毎回取り直させる（古い sw.js が残って更新されないのを防ぐ）
+/sw.js
+  Cache-Control: no-cache
